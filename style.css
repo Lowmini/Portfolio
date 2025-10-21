@@ -1,4 +1,4 @@
-/* Reset and Base Styles */
+﻿/* Reset and Base Styles */
 * {
     margin: 0;
     padding: 0;
@@ -59,7 +59,7 @@ body {
     gap: 2rem;
 }
 
-.nav-link {
+.navbar .nav-menu .nav-link {
     text-decoration: none;
     color: #ff9a9e;
     font-weight: 500;
@@ -67,7 +67,7 @@ body {
     position: relative;
 }
 
-.nav-link:hover {
+.navbar .nav-menu .nav-link:hover {
     color: #fecfef;
 }
 
@@ -123,25 +123,6 @@ body {
     animation: meshDrift 18s ease-in-out infinite alternate;
 }
 
-/* Laser Tag Background Animation */
-.hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: 
-        radial-gradient(2px 2px at 20px 30px, rgba(255, 154, 158, 0.8), transparent),
-        radial-gradient(2px 2px at 40px 70px, rgba(254, 207, 239, 0.8), transparent),
-        radial-gradient(1px 1px at 90px 40px, rgba(255, 182, 193, 0.8), transparent),
-        radial-gradient(1px 1px at 130px 80px, rgba(216, 191, 216, 0.8), transparent),
-        radial-gradient(2px 2px at 160px 30px, rgba(255, 218, 185, 0.8), transparent);
-    background-repeat: repeat;
-    background-size: 200px 100px;
-    animation: laserTag 8s linear infinite;
-    opacity: 0.4;
-    pointer-events: none;
-}
-
 .hero-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -171,38 +152,8 @@ body {
     }
 }
 
-@keyframes laserTag {
-    0% {
-        background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
-        opacity: 0.2;
-    }
-    15% {
-        opacity: 0.5;
-    }
-    30% {
-        background-position: 50px 25px, 50px 25px, 50px 25px, 50px 25px, 50px 25px;
-        opacity: 0.4;
-    }
-    50% {
-        background-position: 100px 50px, 100px 50px, 100px 50px, 100px 50px, 100px 50px;
-        opacity: 0.6;
-    }
-    70% {
-        background-position: 150px 75px, 150px 75px, 150px 75px, 150px 75px, 150px 75px;
-        opacity: 0.4;
-    }
-    85% {
-        opacity: 0.5;
-    }
-    100% {
-        background-position: 200px 100px, 200px 100px, 200px 100px, 200px 100px, 200px 100px;
-        opacity: 0.2;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .hero::before, .hero::after { animation: none; }
-    .hero-title, .hero-subtitle, .hero-image { animation: none; }
+    .hero::before { animation: none; }
 }
 
 .hero-content {
@@ -388,14 +339,8 @@ body {
 }
 
 @keyframes slideInFromLeft {
-    0% {
-        opacity: 0;
-        transform: translateX(-100px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    0% { opacity: 0; transform: translateX(-100px); }
+    100% { opacity: 1; transform: translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

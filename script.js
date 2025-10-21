@@ -102,7 +102,7 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Contact form handling with email service
+// Contact form handling
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -127,29 +127,20 @@ if (contactForm) {
             return;
         }
         
-        // Submit button state
+        // Simulate form submission
         const submitButton = contactForm.querySelector('button[type="submit"]');
         const originalText = submitButton.textContent;
         
         submitButton.textContent = 'Sending...';
         submitButton.disabled = true;
         
-        // Send email using EmailJS or similar service
-        // For now, we'll use a simple mailto link as fallback
-        const subject = `Portfolio Contact from ${name}`;
-        const body = `Name: ${name}\nEmail: ${email}\nMessage: ${message}`;
-        const mailtoLink = `mailto:gaganikalowmini@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        
-        // Open email client
-        window.location.href = mailtoLink;
-        
-        // Show success message
+        // Simulate API call
         setTimeout(() => {
-            alert('Thank you for your message! Your email client should open with a pre-filled message. Please send it to reach me.');
+            alert('Thank you for your message! I\'ll get back to you soon.');
             contactForm.reset();
             submitButton.textContent = originalText;
             submitButton.disabled = false;
-        }, 1000);
+        }, 2000);
     });
 }
 
